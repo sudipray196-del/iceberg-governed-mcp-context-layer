@@ -1,0 +1,18 @@
+version: "1.0"
+domain: "small_business_ledger"
+metrics:
+  net_cash_flow:
+    description: "Total paid inflows minus approved operating outflows for a tenant."
+    sql_expression: "SUM(CASE WHEN entry_type = 'INFLOW' THEN amount ELSE -amount END)"
+    allowed_filters: ["fiscal_quarter", "currency"]
+    governance:
+      pii_exposed: false
+      require_tenant_id: true
+
+  overdue_receivables:
+    description: "Sum of unpaid invoices past due date."
+    sql_expression: "SUM(CASE WHEN status = 'OVERDUE' THEN amount ELSE 0 END)"
+    allowed_filters: ["currency", "aging_bucket"]
+    governance:
+      pii_exposed: false
+      require_tenant_id: true
