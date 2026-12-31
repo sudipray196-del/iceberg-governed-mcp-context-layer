@@ -6,12 +6,13 @@ Reference proof-of-work architecture demonstrating how enterprise Data & AI plat
 
 ```mermaid
 flowchart LR
-    Agent["AI Agent / Copilot Client"] -->|MCP Tool Call + IdP Token| Gateway["Zero-Trust MCP Gateway\n(src/mcp_server.py)"]
-    Gateway -->|1. Validate Metric Contract| Metrics["YAML Semantic Layer\n(metrics/financial_metrics.yaml)"]
-    Gateway -->|2. Push Down tenant_id & Prune PII| Iceberg["Apache Iceberg Catalog\n(ledger.transactions)"]
-    Iceberg -->|Arrow Slice (No PII)| DuckDB["Deterministic Compute\n(DuckDB / Trino)"]
-    DuckDB -->|Aggregated Result + Snapshot Lineage| Agent
+    Agent["AI Agent / Copilot Client"] -->|"MCP Tool Call + IdP Token"| Gateway["Zero-Trust MCP Gateway\n(src/mcp_server.py)"]
+    Gateway -->|"1. Validate Metric Contract"| Metrics["YAML Semantic Layer\n(metrics/financial_metrics.yaml)"]
+    Gateway -->|"2. Push Down tenant_id & Prune PII"| Iceberg["Apache Iceberg Catalog\n(ledger.transactions)"]
+    Iceberg -->|"Arrow Slice (No PII)"| DuckDB["Deterministic Compute\n(DuckDB / Trino)"]
+    DuckDB -->|"Aggregated Result + Snapshot Lineage"| Agent
 ```
+
 
 ## Key Capabilities
 - **Zero-Trust Tenant Isolation:** Resolves caller `tenant_id` from identity claims and pushes row predicates directly into the Iceberg scan plan.
